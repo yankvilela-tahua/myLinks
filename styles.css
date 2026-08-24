@@ -1,89 +1,267 @@
-/* =============================================
-   MYLINKS - ESTILOS BASE
-   En las próximas clases construirás encima
-   de estos estilos para mejorar el diseño.
-   ============================================= */
 
-/* --- ESTILOS GLOBALES --- */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+  /* ============ VARIABLES ============ */
+  :root{
+    --bg-principal: #ffffff;
+    --acento: #2bb59c;
+    --texto: #575142;
+    --radio-pildora: 50px;
+    --radio-contenedor: 28px;
+    --fuente-script: 'Sacramento', 'Coronet Script', cursive, serif;
+    --fuente-base: system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-body {
-  font-family: 'Poppins', sans-serif;
-  background-color: #0f0f13;
-  color: #ffffff;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* --- TARJETA PRINCIPAL --- */
-.card {
-  width: 90%;
-  max-width: 400px;
-  text-align: center;
-  padding: 40px 20px;
-}
-
-/* --- FOTO DE PERFIL --- */
-.avatar {
-  border-radius: 50%;
-}
-
-/* --- NOMBRE --- */
-.name {
-  font-size: 1rem;
-  margin-top: 16px;
-}
-
-/* --- BIO --- */
-.bio {
-  font-size: 0.8rem;
-  color: #a0a0b0;
-  margin-top: 8px;
-}
-
-/* --- CONTENEDOR DE ENLACES --- */
-.links {
-  margin-top: 24px;
-}
-
-/* --- CADA ENLACE --- */
-.link {
-  display: block;
-  padding: 0.8rem
-  margin-top: 12px;
-  border: 1px solid #2a2a38;
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 0.8rem;
-}
-.link:hover {
-  background-color: rgb(68, 67, 67);
-}
-
-@media (min-width: 768px) {
-  .name {
-    font-size: 2rem;
+    /* Gradiente animado del borde de los botones, dentro de la paleta existente */
+    --grad-1: #2bb59c;
+    --grad-2: #8fe3cf;
+    --grad-3: #1c7d6a;
   }
-   .bio {
-    font-size: 1rem;
-  }
-  .link {
-    font-size: 1rem;
-    padding: 1rem;
-  }
-  .link:hover {
-  background-color: #2a2a38;
-}
-}
 
-@media (min-width: 2400px) {
-  .name {
-    font-size: 4rem;
+  /* ============ RESET ============ */
+  *, *::before, *::after{ box-sizing: border-box; margin: 0; padding: 0; }
+  html{ -webkit-text-size-adjust: 100%; }
+
+  body{
+    background-color: var(--bg-principal);
+    color: var(--texto);
+    font-family: var(--fuente-base);
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 18px;
   }
-}
+
+  a{ color: inherit; }
+
+  /* ============ LAYOUT ============ */
+  .hub{
+    width: 100%;
+    max-width: 400px;
+    border: 3px solid var(--acento);
+    border-radius: var(--radio-contenedor);
+    padding: 36px 24px;
+    text-align: center;
+  }
+
+  .perfil{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 28px;
+  }
+
+  .perfil__avatar{
+    width: 88px;
+    height: 88px;
+    border-radius: 0;
+    border: 1px solid var(--acento);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--fuente-script);
+    font-size: 22px;
+    color: var(--acento);
+    margin-bottom: 16px;
+    transition: none;
+    animation: none;
+  }
+
+  .perfil__nombre{
+    font-family: var(--fuente-script);
+    font-weight: 500;
+    font-size: 40px;
+    color: var(--texto);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .perfil__bio{
+    font-size: 16px;
+    color: var(--texto);
+    max-width: 300px;
+  }
+
+  .enlaces{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* ============ BOTONES (anillo + círculo expansivo, adaptado de uiverse.io) ============ */
+
+  .boton{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    isolation: isolate;
+    overflow: hidden;
+    border: 3px solid transparent;
+    border-radius: var(--radio-pildora);
+    background-color: var(--bg-principal);
+    color: var(--acento);
+    text-decoration: none;
+    padding: 14px 24px;
+    font-size: 24px;
+    font-weight: 500;
+    box-shadow: 0 0 0 2px var(--acento);
+    cursor: pointer;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .boton:focus-visible{
+    outline: 2px solid var(--texto);
+    outline-offset: 3px;
+  }
+
+  .boton:active{
+    scale: 0.97;
+    box-shadow: 0 0 0 4px var(--acento);
+  }
+
+  /* Círculo que crece desde el centro del botón al hacer hover */
+  .boton::after{
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    background-color: var(--acento);
+    border-radius: 50%;
+    opacity: 0;
+    z-index: 0;
+    transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .boton:hover,
+  .boton:focus-visible{
+    box-shadow: 0 0 0 12px transparent;
+    color: var(--bg-principal);
+    border-radius: 14px;
+  }
+
+  .boton:hover::after,
+  .boton:focus-visible::after{
+    width: 400px;
+    height: 400px;
+    opacity: 1;
+  }
+
+  .boton__label{
+    position: relative;
+    z-index: 1;
+    transform: translateX(-8px);
+    transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .boton:hover .boton__label,
+  .boton:focus-visible .boton__label{
+    transform: translateX(8px);
+  }
+
+  .boton__icono{
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+
+  .boton__derecha{
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  /* Círculo de fondo para el ícono social */
+  .boton__icono-circulo{
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: var(--bg-principal);
+    border: 1px solid var(--acento);
+    color: var(--acento);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .boton__icono-circulo svg{
+    width: 17px;
+    height: 17px;
+  }
+
+  .boton:hover .boton__icono-circulo,
+  .boton:focus-visible .boton__icono-circulo{
+    background-color: var(--bg-principal);
+    border-color: var(--bg-principal);
+    color: var(--acento);
+  }
+
+  /* Par de flechas que se intercambian deslizándose (arr-1 / arr-2 del snippet original) */
+  .boton__flecha{
+    position: relative;
+    width: 22px;
+    height: 22px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .boton__flecha svg{
+    position: absolute;
+    top: 0;
+    width: 22px;
+    height: 22px;
+    transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .boton__flecha .arr-1{
+    left: 0;
+    opacity: 1;
+  }
+
+  .boton__flecha .arr-2{
+    left: -120%;
+    opacity: 0;
+  }
+
+  .boton:hover .boton__flecha .arr-1,
+  .boton:focus-visible .boton__flecha .arr-1{
+    left: 120%;
+    opacity: 0;
+  }
+
+  .boton:hover .boton__flecha .arr-2,
+  .boton:focus-visible .boton__flecha .arr-2{
+    left: 0;
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .boton,
+    .boton::after,
+    .boton__label,
+    .boton__icono-circulo,
+    .boton__flecha svg{ transition: none; }
+  }
+
+  footer{
+    margin-top: 28px;
+    font-size: 14px;
+    color: var(--texto);
+    text-align: center;
+  }
+
+  /* ============ RESPONSIVE (Mobile-first) ============ */
+  @media (min-width: 600px){
+    body{ padding: 64px 18px; }
+    .hub{ padding: 44px 36px; }
+  }
