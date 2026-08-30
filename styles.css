@@ -1,267 +1,111 @@
-
-  /* ============ VARIABLES ============ */
-  :root{
-    --bg-principal: #ffffff;
-    --acento: #2bb59c;
-    --texto: #575142;
-    --radio-pildora: 50px;
-    --radio-contenedor: 28px;
-    --fuente-script: 'Sacramento', 'Coronet Script', cursive, serif;
-    --fuente-base: system-ui, -apple-system, 'Segoe UI', sans-serif;
-
-    /* Gradiente animado del borde de los botones, dentro de la paleta existente */
-    --grad-1: #2bb59c;
-    --grad-2: #8fe3cf;
-    --grad-3: #1c7d6a;
-  }
-
-  /* ============ RESET ============ */
-  *, *::before, *::after{ box-sizing: border-box; margin: 0; padding: 0; }
-  html{ -webkit-text-size-adjust: 100%; }
-
-  body{
-    background-color: var(--bg-principal);
-    color: var(--texto);
-    font-family: var(--fuente-base);
-    font-weight: 500;
-    font-size: 24px;
-    line-height: 1.5;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    padding: 40px 18px;
-  }
-
-  a{ color: inherit; }
-
-  /* ============ LAYOUT ============ */
-  .hub{
-    width: 100%;
-    max-width: 400px;
-    border: 3px solid var(--acento);
-    border-radius: var(--radio-contenedor);
-    padding: 36px 24px;
-    text-align: center;
-  }
-
-  .perfil{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: 28px;
-  }
-
-  .perfil__avatar{
-    width: 88px;
-    height: 88px;
-    border-radius: 0;
-    border: 1px solid var(--acento);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--fuente-script);
-    font-size: 22px;
-    color: var(--acento);
-    margin-bottom: 16px;
-    transition: none;
-    animation: none;
-  }
-
-  .perfil__nombre{
-    font-family: var(--fuente-script);
-    font-weight: 500;
-    font-size: 40px;
-    color: var(--texto);
-    line-height: 1;
-    margin-bottom: 10px;
-  }
-
-  .perfil__bio{
-    font-size: 16px;
-    color: var(--texto);
-    max-width: 300px;
-  }
-
-  .enlaces{
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  /* ============ BOTONES (anillo + círculo expansivo, adaptado de uiverse.io) ============ */
-
-  .boton{
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    isolation: isolate;
-    overflow: hidden;
-    border: 3px solid transparent;
-    border-radius: var(--radio-pildora);
-    background-color: var(--bg-principal);
-    color: var(--acento);
-    text-decoration: none;
-    padding: 14px 24px;
-    font-size: 24px;
-    font-weight: 500;
-    box-shadow: 0 0 0 2px var(--acento);
-    cursor: pointer;
-    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  .boton:focus-visible{
-    outline: 2px solid var(--texto);
-    outline-offset: 3px;
-  }
-
-  .boton:active{
-    scale: 0.97;
-    box-shadow: 0 0 0 4px var(--acento);
-  }
-
-  /* Círculo que crece desde el centro del botón al hacer hover */
-  .boton::after{
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 20px;
-    height: 20px;
-    background-color: var(--acento);
-    border-radius: 50%;
-    opacity: 0;
-    z-index: 0;
-    transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  .boton:hover,
-  .boton:focus-visible{
-    box-shadow: 0 0 0 12px transparent;
-    color: var(--bg-principal);
-    border-radius: 14px;
-  }
-
-  .boton:hover::after,
-  .boton:focus-visible::after{
-    width: 400px;
-    height: 400px;
-    opacity: 1;
-  }
-
-  .boton__label{
-    position: relative;
-    z-index: 1;
-    transform: translateX(-8px);
-    transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  .boton:hover .boton__label,
-  .boton:focus-visible .boton__label{
-    transform: translateX(8px);
-  }
-
-  .boton__icono{
-    width: 22px;
-    height: 22px;
-    flex-shrink: 0;
-  }
-
-  .boton__derecha{
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-  }
-
-  /* Círculo de fondo para el ícono social */
-  .boton__icono-circulo{
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background-color: var(--bg-principal);
-    border: 1px solid var(--acento);
-    color: var(--acento);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  .boton__icono-circulo svg{
-    width: 17px;
-    height: 17px;
-  }
-
-  .boton:hover .boton__icono-circulo,
-  .boton:focus-visible .boton__icono-circulo{
-    background-color: var(--bg-principal);
-    border-color: var(--bg-principal);
-    color: var(--acento);
-  }
-
-  /* Par de flechas que se intercambian deslizándose (arr-1 / arr-2 del snippet original) */
-  .boton__flecha{
-    position: relative;
-    width: 22px;
-    height: 22px;
-    overflow: hidden;
-    flex-shrink: 0;
-  }
-
-  .boton__flecha svg{
-    position: absolute;
-    top: 0;
-    width: 22px;
-    height: 22px;
-    transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  .boton__flecha .arr-1{
-    left: 0;
-    opacity: 1;
-  }
-
-  .boton__flecha .arr-2{
-    left: -120%;
-    opacity: 0;
-  }
-
-  .boton:hover .boton__flecha .arr-1,
-  .boton:focus-visible .boton__flecha .arr-1{
-    left: 120%;
-    opacity: 0;
-  }
-
-  .boton:hover .boton__flecha .arr-2,
-  .boton:focus-visible .boton__flecha .arr-2{
-    left: 0;
-    opacity: 1;
-  }
-
-  @media (prefers-reduced-motion: reduce){
-    .boton,
-    .boton::after,
-    .boton__label,
-    .boton__icono-circulo,
-    .boton__flecha svg{ transition: none; }
-  }
-
-  footer{
-    margin-top: 28px;
-    font-size: 14px;
-    color: var(--texto);
-    text-align: center;
-  }
-
-  /* ============ RESPONSIVE (Mobile-first) ============ */
-  @media (min-width: 600px){
-    body{ padding: 64px 18px; }
-    .hub{ padding: 44px 36px; }
-  }
+ * {margin: 0; padding: 0; box-sizing: border-box; }
+ 
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: #eee;
+      padding: 20px;
+    }
+ 
+    .game-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(233, 69, 96, 0.3);
+      border-radius: 20px;
+      padding: 40px 30px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      transition: border-color 0.5s, box-shadow 0.5s;
+    }
+ 
+    h1 {
+      color: #e94560;
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+ 
+    .subtitle {
+      color: #aaa;
+      margin-bottom: 24px;
+    }
+ 
+    .controls {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+ 
+    input {
+      padding: 12px;
+      font-size: 18px;
+      width: 100px;
+      text-align: center;
+      border: 2px solid rgba(233, 69, 96, 0.4);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #eee;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    input:focus {
+      border-color: #e94560;
+      box-shadow: 0 0 12px rgba(233, 69, 96, 0.3);
+    }
+    /* Ocultar flechas del input numérico */
+    input::-webkit-inner-spin-button,
+    input::-webkit-outer-spin-button { -webkit-appearance: none; }
+    input[type=number] { -moz-appearance: textfield; }
+ 
+    button {
+      padding: 12px 24px;
+      font-size: 18px;
+      background-color: #e94560;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.2s, background-color 0.3s;
+    }
+    button:hover {
+      background-color: #d63d56;
+      transform: translateY(-2px);
+    }
+    button:active { transform: translateY(1px); }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+ 
+    #mensaje {
+      font-size: 24px;
+      margin: 20px 0;
+      min-height: 40px;
+      transition: font-size 0.3s;
+    }
+ 
+    #historial {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #aaa;
+    }
+ 
+    #btnReiniciar {
+      background-color: #0f3460;
+      margin-top: 12px;
+    }
+ 
+    @media (max-width: 480px) {
+      .game-card { padding: 30px 20px; }
+      .controls { flex-direction: column; align-items: center; }
+      input { width: 80%; }
+      button { width: 80%; }
+      h1 { font-size: 1.1rem; }
+      .subtitle { font-size: 0.8rem; }
+    }
